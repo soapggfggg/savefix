@@ -3,260 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SaveFix — Your second brain for links & notes</title>
-<meta name="description" content="SaveFix is a private, AI-ready home for everything you save. Links, notes and ideas — tagged, searchable in a blink, and stored only in your browser. No account. No tracking.">
-<meta property="og:title" content="SaveFix — Your second brain for links & notes">
-<meta property="og:description" content="Save anything. Find it in a blink. Private by design, AI-ready by roadmap.">
+<title>SaveFix — Save it. Find it. Forget nothing.</title>
+<meta name="description" content="SaveFix is a private home for links and notes. Tag them, search them in a blink, keep them only in your browser. No account. No tracking.">
+<meta property="og:title" content="SaveFix — Save it. Find it. Forget nothing.">
+<meta property="og:description" content="A private, AI-ready home for everything you save.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://savefix.app">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 22h40v56l-20-14-20 14z' fill='white'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232438ff'/><path d='M32 16h36v68l-18-14-18 14z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,900;1,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070510;--bg2:#0d0a1f;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);--text:#f4f2ff;--muted:#a7a3c7;--violet:#8b5cf6;--violet2:#6d28d9;--cyan:#22d3ee;--pink:#f472b6;--gold:#fbbf24;--radius:20px;--shadow:0 24px 60px rgba(0,0,0,.5)}
+:root{
+  --paper:#f7f5ef; --ink:#141310; --ink2:#55534a; --blue:#2438ff; --blue-soft:#e3e6ff;
+  --line:#141310; --hair:#d8d4c7; --red:#e63b2e; --yellow:#ffd23f;
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-::selection{background:var(--violet);color:#fff}
-.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(34,211,238,.18),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(244,114,182,.14),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
-.stars{position:fixed;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 68% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 84% 38%,#fff,transparent),radial-gradient(1px 1px at 34% 64%,#fff,transparent),radial-gradient(1px 1px at 52% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 78%,#fff,transparent),radial-gradient(1px 1px at 92% 72%,#fff,transparent),radial-gradient(1px 1px at 44% 30%,#fff,transparent)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,5,16,.72);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--text);text-decoration:none}
-.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--violet),var(--violet2));display:grid;place-items:center;box-shadow:0 8px 22px rgba(109,40,217,.55)}
-.logo-mark svg{width:18px;height:18px;fill:#fff}
-.nav-links{display:flex;gap:28px;align-items:center}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:999px;transition:transform .15s,box-shadow .2s;text-decoration:none;font-family:inherit}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;box-shadow:0 10px 28px rgba(109,40,217,.5)}
-.btn-primary:hover{box-shadow:0 14px 36px rgba(109,40,217,.7);transform:translateY(-1px)}
-.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
-.btn-ghost:hover{background:var(--card2)}
-@media(max-width:760px){.nav-links a:not(.btn){display:none}}
-.hero{text-align:center;padding:88px 0 30px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:.85rem;color:var(--muted);font-weight:600}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:900;margin:26px 0 18px}
-h1 .grad{background:linear-gradient(92deg,var(--violet),var(--cyan) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.13rem}
-.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
-.stats{display:flex;gap:14px;justify-content:center;margin-top:44px;flex-wrap:wrap}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 26px;min-width:130px}
-.stat b{font-size:1.5rem;display:block;letter-spacing:-.02em}
-.stat span{color:var(--muted);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.app{margin:56px 0 20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
-.app-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.app-head h2{font-size:1.35rem;letter-spacing:-.02em}
-.app-head .hint{color:var(--muted);font-size:.88rem}
-kbd{background:rgba(255,255,255,.1);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.8rem}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){.form-grid{grid-template-columns:1fr}.app{padding:20px}}
-.field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
-input,textarea{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--text);font-size:1rem;font-family:inherit;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.22)}
-input::placeholder,textarea::placeholder{color:#6f6b94}
-textarea{resize:vertical;min-height:52px}
-.form-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center}
-.toolbar{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.toolbar .search{flex:1;min-width:220px;position:relative}
-.toolbar .search input{padding-left:44px}
-.toolbar .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
-.tagcloud{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 15px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
-.chip:hover{color:#fff;border-color:var(--violet)}
-.chip.on{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;border-color:transparent}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform .18s,border-color .18s,background .18s;animation:rise .35s ease both}
-.item:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.5);background:var(--card2)}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.item h3{font-size:1.05rem;letter-spacing:-.01em;margin-bottom:6px;word-break:break-word}
-.item h3 a{color:var(--text);text-decoration:none}
-.item h3 a:hover{color:var(--cyan)}
-.item .host{color:var(--cyan);font-size:.82rem;font-weight:600}
-.item p{color:var(--muted);font-size:.93rem;margin-top:6px;word-break:break-word;white-space:pre-wrap}
-.item .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.tag{font-size:.76rem;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(139,92,246,.16);color:#c4b5fd}
-.item .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.item .date{color:#6f6b94;font-size:.8rem}
-.item .acts{display:flex;gap:6px}
-.icon-btn{background:none;border:1px solid transparent;color:var(--muted);cursor:pointer;padding:6px 10px;border-radius:9px;font-size:.82rem;font-weight:600;transition:all .15s;font-family:inherit}
-.icon-btn:hover{background:rgba(255,255,255,.08);color:#fff}
-.icon-btn.pin-on{color:var(--gold)}
-.empty{text-align:center;padding:56px 20px;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--radius);margin-top:22px}
-.empty .big{font-size:2.6rem;display:block;margin-bottom:10px}
-section{padding:84px 0 10px}
-.sec-head{text-align:center;max-width:680px;margin:0 auto 48px}
-.sec-head .kicker{color:var(--cyan);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.14em}
-.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:-.03em;margin:12px 0;line-height:1.12}
-.sec-head p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .18s,border-color .18s}
-.card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.45)}
-.card .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:17px}
-.card h3{font-size:1.12rem;margin-bottom:8px;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:.95rem}
-.ico.v{background:rgba(139,92,246,.18)}.ico.c{background:rgba(34,211,238,.14)}.ico.p{background:rgba(244,114,182,.14)}.ico.g{background:rgba(251,191,36,.14)}
-.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-.step .num{font-size:.8rem;font-weight:800;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
-.step h3{margin:10px 0 8px;font-size:1.1rem}
-.step p{color:var(--muted);font-size:.94rem}
-.step .pill{display:inline-block;margin-top:15px;font-size:.76rem;font-weight:800;padding:4px 12px;border-radius:999px}
-.pill.live{background:rgba(52,211,153,.15);color:#34d399}
-.pill.next{background:rgba(251,191,36,.15);color:var(--gold)}
-.pill.soon{background:rgba(139,92,246,.18);color:#c4b5fd}
-.faq{max-width:760px;margin:0 auto}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px 24px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;list-style:none}
+body{font-family:"Archivo",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(20,19,16,.045) 31px 32px)}
+::selection{background:var(--blue);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* top bar */
+.topbar{border-bottom:2px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:50}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;height:60px}
+.wordmark{font-weight:900;font-size:1.35rem;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.wordmark em{color:var(--blue);font-style:normal}
+.topnav{display:flex;gap:26px;align-items:center}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.topnav a:hover{color:var(--blue)}
+@media(max-width:720px){.topnav a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);cursor:pointer;font-family:inherit;
+  font-weight:700;font-size:.95rem;padding:11px 22px;border-radius:0;text-decoration:none;
+  transition:transform .12s,box-shadow .12s;background:#fff;color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:none;box-shadow:none}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-blue:hover{box-shadow:4px 4px 0 var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 8px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+h1{font-size:clamp(3.2rem,9vw,6.8rem);font-weight:900;line-height:.94;letter-spacing:-.04em}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+h1 .blue{color:var(--blue)}
+.hero-side{padding-bottom:10px}
+.hero-side p{font-size:1.12rem;color:var(--ink2);max-width:38ch}
+.hero-side p b{color:var(--ink)}
+.hero-cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.ribbon{position:absolute;top:0;right:6%;width:54px;height:150px;background:var(--red);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+@media(max-width:860px){.ribbon{display:none}}
+.ticker{border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-top:64px;
+  padding:10px 0;overflow:hidden;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:.9rem}
+.ticker span{display:inline-block;animation:tick 26s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* app sheet */
+.sheet{background:#fff;border:2px solid var(--line);box-shadow:10px 10px 0 var(--ink);margin:56px 0 0;padding:34px}
+@media(max-width:640px){.sheet{padding:20px;box-shadow:6px 6px 0 var(--ink)}}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;
+  border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.sheet-head h2{font-size:1.7rem;font-weight:900;letter-spacing:-.03em}
+.sheet-head .count{font-family:"IBM Plex Mono",monospace;font-size:.9rem;color:var(--ink2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+.field label{display:block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;margin-bottom:6px;color:var(--ink2)}
+input,textarea{width:100%;background:var(--paper);border:2px solid var(--line);border-radius:0;
+  padding:12px 14px;font-size:1rem;font-family:inherit;color:var(--ink)}
+input:focus,textarea:focus{outline:none;background:#fff;box-shadow:4px 4px 0 var(--blue)}
+textarea{resize:vertical;min-height:50px}
+.form-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.toolbar{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;align-items:stretch}
+.toolbar .search{flex:1;min-width:220px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:2px solid var(--line);background:#fff;padding:4px 14px;font-family:"IBM Plex Mono",monospace;
+  font-size:.82rem;cursor:pointer;transition:all .12s}
+.chip:hover{background:var(--yellow)}
+.chip.on{background:var(--ink);color:#fff}
+
+/* items as index rows */
+.rows{margin-top:10px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:18px;padding:20px 4px;border-bottom:1px solid var(--hair);
+  align-items:start;animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.row .idx{font-family:"IBM Plex Mono",monospace;color:var(--ink2);font-size:.9rem;padding-top:3px}
+.row h3{font-size:1.18rem;font-weight:700;letter-spacing:-.015em;word-break:break-word}
+.row h3 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--yellow)}
+.row h3 a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.row .host{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--blue);margin-top:2px}
+.row p{color:var(--ink2);margin-top:5px;max-width:65ch;white-space:pre-wrap;word-break:break-word}
+.row .tags{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;background:var(--blue-soft);padding:2px 9px}
+.row .side{text-align:right}
+.row .date{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink2);display:block;margin-bottom:8px}
+.row .acts{display:flex;gap:4px;justify-content:flex-end}
+.txt-btn{background:none;border:none;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;
+  padding:4px 8px;color:var(--ink2)}
+.txt-btn:hover{color:var(--blue);text-decoration:underline}
+.txt-btn.pin-on{color:var(--red)}
+@media(max-width:640px){.row{grid-template-columns:36px 1fr}.row .side{grid-column:2;text-align:left}.row .acts{justify-content:flex-start}}
+.empty{padding:52px 10px;text-align:center;color:var(--ink2)}
+.empty b{color:var(--ink);font-size:1.15rem;display:block;margin-bottom:6px}
+
+/* editorial sections */
+section{padding:96px 0 0}
+.sec-title{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:900;letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+.sec-sub{color:var(--ink2);max-width:52ch;margin-top:16px;font-size:1.05rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:52px;border-top:2px solid var(--line)}
+.col{padding:28px 26px 34px 0;border-bottom:1px solid var(--hair)}
+.col .no{font-family:"IBM Plex Mono",monospace;color:var(--blue);font-size:.85rem}
+.col h3{font-size:1.25rem;font-weight:900;letter-spacing:-.02em;margin:12px 0 9px}
+.col p{color:var(--ink2);font-size:.97rem;max-width:34ch}
+
+/* roadmap table */
+.road{margin-top:52px;border-top:2px solid var(--line)}
+.road-row{display:grid;grid-template-columns:110px 1fr 1.4fr 150px;gap:22px;padding:24px 4px;
+  border-bottom:1px solid var(--hair);align-items:baseline}
+.road-row .ph{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--ink2)}
+.road-row h3{font-size:1.2rem;font-weight:900;letter-spacing:-.02em}
+.road-row p{color:var(--ink2);font-size:.96rem}
+.stamp{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:500;text-align:center;
+  border:2px solid currentColor;padding:4px 10px;transform:rotate(-2deg);justify-self:end}
+.stamp.live{color:var(--red)} .stamp.dev{color:#b97e00} .stamp.soon{color:var(--blue)}
+@media(max-width:820px){.road-row{grid-template-columns:1fr;gap:8px}.stamp{justify-self:start}}
+
+/* faq */
+.faq{margin-top:48px;border-top:2px solid var(--line);max-width:820px}
+details{border-bottom:1px solid var(--hair);padding:20px 4px}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--violet);font-size:1.25rem;line-height:1}
+summary::after{content:"+";float:right;font-weight:900;color:var(--blue)}
 details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:11px;font-size:.95rem}
-.cta{margin:90px 0 30px;text-align:center;background:linear-gradient(135deg,rgba(109,40,217,.4),rgba(34,211,238,.16));border:1px solid rgba(139,92,246,.4);border-radius:30px;padding:64px 30px}
-.cta h2{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.03em;margin-bottom:14px}
-.cta p{color:#d6d2f5;max-width:520px;margin:0 auto 30px}
-footer{border-top:1px solid var(--line);margin-top:70px;padding:38px 0 46px;color:var(--muted);font-size:.9rem}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-footer a{color:var(--muted);text-decoration:none;margin-left:20px}
-footer a:hover{color:#fff}
-.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:#171233;border:1px solid rgba(139,92,246,.5);color:#fff;padding:13px 24px;border-radius:999px;font-weight:600;font-size:.93rem;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:100}
+details p{color:var(--ink2);margin-top:10px;max-width:62ch}
+
+/* closing */
+.closing{margin:110px 0 0;background:var(--ink);color:var(--paper);padding:80px 0}
+.closing h2{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:900;letter-spacing:-.04em;line-height:.98}
+.closing h2 .blue{color:#8b96ff}
+.closing p{color:#b9b6a8;max-width:48ch;margin:20px 0 32px;font-size:1.05rem}
+.btn-paper{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn-paper:hover{box-shadow:4px 4px 0 var(--blue)}
+footer{padding:34px 0 44px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--ink2)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+footer a{color:var(--ink2);text-decoration:none;margin-left:20px}
+footer a:hover{color:var(--blue)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;
+  padding:13px 26px;font-weight:700;box-shadow:6px 6px 0 var(--blue);transition:transform .3s cubic-bezier(.2,.9,.3,1.15);z-index:100}
 .toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div class="aurora"></div><div class="stars"></div>
-<nav><div class="wrap nav-in">
-  <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 100 100"><path d="M30 14h40v72l-20-15-20 15z"/></svg></span>SaveFix</a>
-  <div class="nav-links">
-    <a href="#app">App</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
-    <a class="btn btn-primary" href="#app" style="padding:10px 20px">Start saving</a>
-  </div>
-</div></nav>
+
+<div class="topbar"><div class="wrap topbar-in">
+  <a class="wordmark" href="#">Save<em>Fix</em></a>
+  <nav class="topnav">
+    <a href="#app">App</a><a href="#why">Why</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    <a class="btn btn-blue" href="#app" style="padding:8px 18px">Start saving</a>
+  </nav>
+</div></div>
 
 <header class="hero wrap">
-  <span class="badge"><span class="dot"></span> Free · Private · No account, ever</span>
-  <h1>Your second brain<br>for <span class="grad">links &amp; notes</span></h1>
-  <p>You save a hundred things a week — articles, videos, ideas — and find none of them later. SaveFix gives everything you save one beautiful home, searchable in a blink, stored only in your browser.</p>
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="#app">Save your first item ↓</a>
-    <button class="btn btn-ghost" id="demoBtn">✨ Try with demo data</button>
+  <div class="ribbon"></div>
+  <div class="hero-grid">
+    <h1>Save it.<br><span class="outline">Find it.</span><br>Forget <span class="blue">nothing.</span></h1>
+    <div class="hero-side">
+      <p>You save a hundred things a week and find none of them later. SaveFix is <b>one private home for every link and note</b> — tagged, searchable in a blink, and stored only in your browser. No account. No tracking. No nonsense.</p>
+      <div class="hero-cta">
+        <a class="btn btn-blue" href="#app">Save your first item</a>
+        <button class="btn" id="demoBtn">See it with demo data</button>
+      </div>
+    </div>
   </div>
-  <div class="stats">
-    <div class="stat"><b id="statItems">0</b><span>Items saved</span></div>
-    <div class="stat"><b id="statTags">0</b><span>Tags</span></div>
-    <div class="stat"><b>100%</b><span>Private</span></div>
-    <div class="stat"><b>0</b><span>Accounts needed</span></div>
-  </div>
+  <div class="ticker"><span id="ticker"></span></div>
 </header>
 
 <main class="wrap">
-  <div class="app" id="app">
-    <div class="app-head">
-      <h2 id="formTitle">Save something</h2>
-      <span class="hint">Press <kbd>/</kbd> to search · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save</span>
+  <div class="sheet" id="app">
+    <div class="sheet-head">
+      <h2 id="formTitle">New entry</h2>
+      <span class="count" id="count"></span>
     </div>
     <form id="saveForm">
       <div class="form-grid">
-        <div class="field"><label for="fTitle">Title</label>
-          <input id="fTitle" placeholder="e.g. Best React tutorial" autocomplete="off" required></div>
-        <div class="field"><label for="fLink">Link (optional)</label>
+        <div class="field"><label for="fTitle">TITLE *</label>
+          <input id="fTitle" placeholder="Best React tutorial" autocomplete="off" required></div>
+        <div class="field"><label for="fLink">LINK</label>
           <input id="fLink" placeholder="https://…" autocomplete="off" inputmode="url"></div>
-        <div class="field"><label for="fNote">Note</label>
-          <textarea id="fNote" placeholder="Why did you save this? Future-you will thank you."></textarea></div>
-        <div class="field"><label for="fTags">Tags</label>
+        <div class="field"><label for="fNote">NOTE — WHY DID YOU SAVE THIS?</label>
+          <textarea id="fNote" placeholder="Future-you will thank you."></textarea></div>
+        <div class="field"><label for="fTags">TAGS — COMMA SEPARATED</label>
           <input id="fTags" placeholder="study, work, ai" autocomplete="off"></div>
       </div>
       <div class="form-actions">
-        <button class="btn btn-primary" type="submit" id="saveBtn">Save item</button>
-        <button class="btn btn-ghost" type="button" id="cancelEdit" hidden>Cancel edit</button>
+        <button class="btn btn-blue" type="submit" id="saveBtn">Save item</button>
+        <button class="btn" type="button" id="cancelEdit" hidden>Cancel edit</button>
       </div>
     </form>
+
     <div class="toolbar">
-      <div class="search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="search" placeholder="Search saved items…" autocomplete="off">
-      </div>
-      <button class="btn btn-ghost" id="exportBtn">Export JSON</button>
-      <button class="btn btn-ghost" id="importBtn">Import JSON</button>
+      <div class="search"><input id="search" placeholder="Search everything you saved…  ( press / )" autocomplete="off"></div>
+      <button class="btn" id="exportBtn">Export JSON</button>
+      <button class="btn" id="importBtn">Import JSON</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </div>
-    <div class="tagcloud" id="tagcloud"></div>
-    <div class="grid" id="grid"></div>
+    <div class="tagrow" id="tagrow"></div>
+    <div class="rows" id="rows"></div>
     <div class="empty" id="empty">
-      <span class="big">🔖</span>
-      <b>Nothing here yet.</b><br>Save your first link or note above — it takes five seconds.
+      <b>Your collection is empty.</b>
+      Save your first link or note above. It takes five seconds.
     </div>
   </div>
 
-  <section id="features">
-    <div class="sec-head">
-      <span class="kicker">Why SaveFix</span>
-      <h2>Private by design.<br>Fast by default.</h2>
-      <p>No servers holding your data hostage. No account walls. No ads, no tracking — just your collection, exactly where you left it.</p>
-    </div>
-    <div class="cards">
-      <div class="card"><div class="ico v">🔒</div><h3>Private by design</h3>
-        <p>Everything lives in your browser's local storage. There is no account, no server copy, and no tracking — we couldn't read your collection even if we wanted to.</p></div>
-      <div class="card"><div class="ico c">⚡</div><h3>Search in a blink</h3>
+  <section id="why">
+    <h2 class="sec-title">Built like a notebook. Private like one too.</h2>
+    <p class="sec-sub">Most bookmark tools want your account, your data, and eventually your money. SaveFix wants none of it — your collection never leaves your browser.</p>
+    <div class="cols">
+      <div class="col"><span class="no">01</span><h3>Private by design</h3>
+        <p>Everything lives in your browser's local storage. No account, no server copy, no tracking. We couldn't read your collection if we wanted to.</p></div>
+      <div class="col"><span class="no">02</span><h3>Search in a blink</h3>
         <p>Full-text search across titles, notes and tags, with one-tap tag filters. The thing you saved three months ago is one keystroke away.</p></div>
-      <div class="card"><div class="ico p">📌</div><h3>Pin what matters</h3>
-        <p>Pin your most important saves to the top, edit them anytime, and keep your collection tidy without folders or fuss.</p></div>
-      <div class="card"><div class="ico g">🧳</div><h3>Your data, portable</h3>
-        <p>Export your whole collection as JSON and import it anywhere. Your data is yours — leaving is always one click away, which is exactly why you'll stay.</p></div>
+      <div class="col"><span class="no">03</span><h3>Pin what matters</h3>
+        <p>Pin the important saves to the top and edit them anytime. No folders, no filing system, no fuss.</p></div>
+      <div class="col"><span class="no">04</span><h3>Yours, portable</h3>
+        <p>Export the whole collection as JSON and import it anywhere. Leaving is always one click away — which is exactly why you'll stay.</p></div>
     </div>
   </section>
 
   <section id="roadmap">
-    <div class="sec-head">
-      <span class="kicker">Roadmap</span>
-      <h2>From saver to<br>second brain</h2>
-      <p>SaveFix is growing into an AI-powered knowledge companion — while keeping the local-first privacy promise at its core.</p>
-    </div>
+    <h2 class="sec-title">From saver to second brain.</h2>
+    <p class="sec-sub">SaveFix is growing into an AI-powered knowledge companion, without giving up the local-first privacy promise.</p>
     <div class="road">
-      <div class="step"><span class="num">Phase 01</span><h3>Private saver</h3>
-        <p>Links &amp; notes with tags, instant search, pinning, and full JSON portability. Works offline after first load.</p>
-        <span class="pill live">● Live now</span></div>
-      <div class="step"><span class="num">Phase 02</span><h3>AI summaries &amp; smart tags</h3>
+      <div class="road-row"><span class="ph">PHASE 01</span><h3>Private saver</h3>
+        <p>Links &amp; notes with tags, instant search, pinning, JSON portability. Works offline after first load.</p>
+        <span class="stamp live">LIVE NOW</span></div>
+      <div class="road-row"><span class="ph">PHASE 02</span><h3>AI summaries &amp; smart tags</h3>
         <p>Every saved link gets an instant AI summary and auto-suggested tags, powered by large language models — opt-in, never silent.</p>
-        <span class="pill next">In development</span></div>
-      <div class="step"><span class="num">Phase 03</span><h3>Ask your collection</h3>
-        <p>"What did I save about pricing last month?" — natural-language search across everything you've ever saved.</p>
-        <span class="pill soon">Coming soon</span></div>
-      <div class="step"><span class="num">Phase 04</span><h3>Extension &amp; encrypted sync</h3>
+        <span class="stamp dev">IN DEVELOPMENT</span></div>
+      <div class="road-row"><span class="ph">PHASE 03</span><h3>Ask your collection</h3>
+        <p>"What did I save about pricing last month?" Natural-language search across everything you've ever saved.</p>
+        <span class="stamp soon">COMING SOON</span></div>
+      <div class="road-row"><span class="ph">PHASE 04</span><h3>Extension &amp; encrypted sync</h3>
         <p>One-click saving from any page, plus optional end-to-end encrypted sync across devices. Local-first, always.</p>
-        <span class="pill soon">Coming soon</span></div>
+        <span class="stamp soon">COMING SOON</span></div>
     </div>
   </section>
 
   <section id="faq">
-    <div class="sec-head">
-      <span class="kicker">FAQ</span>
-      <h2>Questions, answered</h2>
-    </div>
+    <h2 class="sec-title">Questions.</h2>
     <div class="faq">
       <details><summary>Is SaveFix really free?</summary>
-        <p>Yes. The core saver is free forever, with no account and no limits. Future AI features may offer an optional paid tier — your existing collection stays yours either way.</p></details>
+        <p>Yes. The core saver is free forever, with no account and no limits. Future AI features may offer an optional paid tier — your collection stays yours either way.</p></details>
       <details><summary>Where is my data stored?</summary>
-        <p>Only in your browser, using local storage. Nothing is uploaded to a server. That also means clearing your browser data clears your collection — use Export JSON to keep a backup.</p></details>
+        <p>Only in your browser, using local storage. Nothing is uploaded. Clearing browser data clears your collection, so use Export JSON to keep a backup.</p></details>
       <details><summary>Does it work offline?</summary>
         <p>Yes. After the first load, saving, searching and editing all work without a connection.</p></details>
       <details><summary>Who is building SaveFix?</summary>
-        <p>SaveFix is built by Dhruv Raj, a student developer in Gurugram, India — one product, built in public, with a simple promise: your saves belong to you.</p></details>
+        <p>Dhruv Raj, a student developer in Gurugram, India — one product, built in public, with a simple promise: your saves belong to you.</p></details>
     </div>
   </section>
-
-  <div class="cta">
-    <h2>Stop losing what you save.</h2>
-    <p>Your next great idea is probably already in your bookmarks somewhere. Give it a home you'll actually find again.</p>
-    <a class="btn" href="#app" style="background:#fff;color:#4c1d95">Start saving — it's free</a>
-  </div>
 </main>
 
+<div class="closing"><div class="wrap">
+  <h2>Stop losing<br>what you <span class="blue">save.</span></h2>
+  <p>Your next great idea is probably already buried in your bookmarks. Give it a home you'll actually find again.</p>
+  <a class="btn btn-paper" href="#app">Start saving — it's free</a>
+</div></div>
+
 <footer><div class="wrap foot">
-  <span>© 2026 SaveFix · Built by Dhruv Raj, Gurugram, India</span>
-  <span><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="mailto:admin@savefix.app">Contact</a></span>
+  <span>© 2026 SAVEFIX — DHRUV RAJ, GURUGRAM, INDIA</span>
+  <span><a href="#why">WHY</a><a href="#roadmap">ROADMAP</a><a href="#faq">FAQ</a><a href="mailto:admin@savefix.app">ADMIN@SAVEFIX.APP</a></span>
 </div></footer>
 
 <div class="toast" id="toast"></div>
@@ -273,30 +292,40 @@ function safeUrl(u){if(!u)return"";try{const x=new URL(u);return(x.protocol==="h
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return"";}}
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400);}
 function parseTags(s){return[...new Set(String(s).split(",").map(x=>x.trim().toLowerCase()).filter(Boolean))].slice(0,8);}
+
+const tickText="NO ACCOUNT ✦ NO TRACKING ✦ 100% PRIVATE ✦ INSTANT SEARCH ✦ WORKS OFFLINE ✦ YOUR DATA, PORTABLE ✦ ";
+$("ticker").textContent=tickText.repeat(4);
+
 function render(){
   const q=$("search").value.trim().toLowerCase();
   const allTags=[...new Set(items.flatMap(i=>i.tags))].sort();
-  $("statItems").textContent=items.length;
-  $("statTags").textContent=allTags.length;
-  $("tagcloud").innerHTML=allTags.map(t=>`<button class="chip ${t===activeTag?"on":""}" data-tag="${esc(t)}">#${esc(t)}</button>`).join("");
+  $("count").textContent=items.length?`${items.length} item${items.length>1?"s":""} · ${allTags.length} tags`:"";
+  $("tagrow").innerHTML=allTags.map(t=>`<button class="chip ${t===activeTag?"on":""}" data-tag="${esc(t)}">#${esc(t)}</button>`).join("");
   document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{activeTag=activeTag===c.dataset.tag?null:c.dataset.tag;render();});
   const shown=items.filter(i=>!activeTag||i.tags.includes(activeTag))
     .filter(i=>!q||(i.title+" "+i.note+" "+i.tags.join(" ")).toLowerCase().includes(q))
     .sort((a,b)=>(b.pin-a.pin)||(b.ts-a.ts));
   $("empty").style.display=shown.length?"none":"block";
-  $("grid").innerHTML=shown.map(i=>{
+  $("rows").innerHTML=shown.map((i,n)=>{
     const url=safeUrl(i.link);
     const title=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>`:esc(i.title);
-    return `<article class="item"><h3>${i.pin?"📌 ":""}${title}</h3>
-      ${url?`<div class="host">${esc(hostOf(url))}</div>`:""}
-      ${i.note?`<p>${esc(i.note)}</p>`:""}
-      ${i.tags.length?`<div class="tags">${i.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>`:""}
-      <div class="meta"><span class="date">${new Date(i.ts).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>
-      <span class="acts">
-        <button class="icon-btn ${i.pin?"pin-on":""}" data-act="pin" data-id="${i.id}">${i.pin?"Pinned":"Pin"}</button>
-        <button class="icon-btn" data-act="edit" data-id="${i.id}">Edit</button>
-        <button class="icon-btn" data-act="del" data-id="${i.id}">Delete</button>
-      </span></div></article>`;
+    return `<article class="row">
+      <span class="idx">${String(n+1).padStart(2,"0")}</span>
+      <div>
+        <h3>${i.pin?"📌 ":""}${title}</h3>
+        ${url?`<div class="host">${esc(hostOf(url))}</div>`:""}
+        ${i.note?`<p>${esc(i.note)}</p>`:""}
+        ${i.tags.length?`<div class="tags">${i.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>`:""}
+      </div>
+      <div class="side">
+        <span class="date">${new Date(i.ts).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>
+        <span class="acts">
+          <button class="txt-btn ${i.pin?"pin-on":""}" data-act="pin" data-id="${i.id}">${i.pin?"Pinned":"Pin"}</button>
+          <button class="txt-btn" data-act="edit" data-id="${i.id}">Edit</button>
+          <button class="txt-btn" data-act="del" data-id="${i.id}">Delete</button>
+        </span>
+      </div>
+    </article>`;
   }).join("");
   document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,b.dataset.id));
 }
@@ -307,11 +336,11 @@ function act(kind,id){
   if(kind==="edit"){
     editingId=id;
     $("fTitle").value=it.title;$("fLink").value=it.link;$("fNote").value=it.note;$("fTags").value=it.tags.join(", ");
-    $("formTitle").textContent="Edit item";$("saveBtn").textContent="Save changes";$("cancelEdit").hidden=false;
+    $("formTitle").textContent="Edit entry";$("saveBtn").textContent="Save changes";$("cancelEdit").hidden=false;
     $("app").scrollIntoView({behavior:"smooth"});$("fTitle").focus();
   }
 }
-function resetForm(){editingId=null;$("saveForm").reset();$("formTitle").textContent="Save something";$("saveBtn").textContent="Save item";$("cancelEdit").hidden=true;}
+function resetForm(){editingId=null;$("saveForm").reset();$("formTitle").textContent="New entry";$("saveBtn").textContent="Save item";$("cancelEdit").hidden=true;}
 $("cancelEdit").onclick=resetForm;
 $("saveForm").addEventListener("submit",e=>{
   e.preventDefault();
@@ -358,11 +387,11 @@ $("demoBtn").onclick=()=>{
   const demo=[
     {title:"How AI summaries will change bookmarking",link:"https://savefix.app",note:"Phase 2 of our roadmap — every save gets an instant summary.",tags:["ai","product"],pin:true,ts:now-86400000},
     {title:"AWS Activate for startups",link:"https://aws.amazon.com/startups",note:"Credits and resources for early-stage builders.",tags:["startup","aws"],pin:false,ts:now-172800000},
-    {title:"Design inspiration board",link:"",note:"Dark glassmorphism, aurora gradients, generous spacing.",tags:["design"],pin:false,ts:now-259200000},
+    {title:"Design inspiration board",link:"",note:"Editorial type, hard shadows, one loud colour.",tags:["design"],pin:false,ts:now-259200000},
     {title:"Reading list: second-brain systems",link:"",note:"PARA method, Zettelkasten, and why search beats folders.",tags:["study","productivity"],pin:false,ts:now-345600000}
   ].map((d,i)=>({id:"demo"+i+now.toString(36),...d}));
   items=[...demo,...items];persist();render();
-  $("app").scrollIntoView({behavior:"smooth"});toast("Demo data added ✨");
+  $("app").scrollIntoView({behavior:"smooth"});toast("Demo data added");
 };
 render();
 </script>
