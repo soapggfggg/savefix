@@ -4,96 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SaveFix — Save anything. Find it fast.</title>
-<meta name="description" content="SaveFix is a free, private, browser-based tool to save links and notes, search them instantly, and export your data. No account, no tracking.">
+<meta name="description" content="SaveFix is a free, private, browser-based tool to save links and notes, tag them, search instantly, and export your data. No account, no tracking.">
+<link rel="canonical" href="https://savefix.app/">
+<meta property="og:title" content="SaveFix — Save anything. Find it fast.">
+<meta property="og:description" content="A private home for your links and notes. No account, no tracking, your data stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://savefix.app/">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%96%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SaveFix","url":"https://savefix.app/","applicationCategory":"ProductivityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Dhruv Raj","address":{"@type":"PostalAddress","addressLocality":"Gurugram","addressCountry":"IN"}}}
+</script>
 <style>
+:root{--ink:#14213d;--paper:#f7f5ef;--card:#fffdf7;--line:#d8d2c4;--accent:#e8a020;--accent2:#1d6f5c;--muted:#5b6472;--danger:#b3261e}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0}
-main{max-width:900px;margin:auto;padding:32px 20px 48px}
-h1{font-size:clamp(40px,8vw,72px);line-height:1.05;margin:8px 0}
-.sub{color:#94a3b8;font-size:19px;line-height:1.5}
-input,textarea,button{width:100%;padding:14px;border-radius:14px;border:1px solid #334155;background:#1e293b;color:#fff;margin:6px 0;font-size:16px}
-textarea{min-height:84px;resize:vertical}
-button{background:#22c55e;color:#052e16;font-weight:800;cursor:pointer;border:none}
-button:hover{filter:brightness(1.08)}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:var(--accent2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;background:rgba(247,245,239,.95);border-bottom:1px solid var(--line);z-index:5}
+nav{max-width:1060px;margin:auto;padding:14px 20px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:15px}
+nav .brand{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{max-width:1060px;margin:auto;padding:0 20px 60px}
+.hero{padding:56px 0 8px}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:0 0 16px;font-weight:700}
+.hero p{font-size:20px;color:var(--muted);max-width:640px;margin:0}
+.stamp{display:inline-block;border:2px solid var(--accent2);color:var(--accent2);border-radius:6px;padding:2px 10px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;transform:rotate(-2deg);margin-bottom:18px}
+section{padding:36px 0 4px}
+h2{font-size:30px;margin:0 0 10px}
+h3{margin:0 0 6px}
+.muted{color:var(--muted)}
+.app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:28px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+input,textarea,button{font:inherit;font-family:system-ui,sans-serif;font-size:16px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin:5px 0}
+textarea{min-height:76px;resize:vertical}
+button{padding:12px 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer;margin:5px 0}
+button:hover{filter:brightness(1.25)}
+button.ghost{background:transparent;color:var(--ink)}
+button.danger{background:transparent;color:var(--danger);border-color:var(--danger);padding:6px 12px}
+button.small{padding:6px 12px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.row{grid-template-columns:1fr}}
-.card{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:18px;margin:12px 0}
-.card a{color:#38bdf8;word-break:break-all}
-.tag{display:inline-block;background:#334155;padding:3px 10px;border-radius:999px;font-size:13px;margin:0 6px 6px 0}
-.del{width:auto;background:#ef4444;color:#fff;padding:8px 14px}
-.empty{color:#94a3b8}
-footer{color:#64748b;margin-top:40px;line-height:1.6}
-footer a{color:#38bdf8}
-#air{white-space:pre-line;line-height:1.6}
+.stats{font-family:system-ui,sans-serif;color:var(--muted);font-size:14px;margin:10px 0 0}
+.chips{margin:8px 0}
+.chip{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 12px;margin:0 6px 6px 0;font-family:system-ui,sans-serif;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);font-weight:700}
+.item{border-top:1px solid var(--line);padding:16px 2px}
+.item a{word-break:break-all}
+.tag{display:inline-block;background:#efe9da;border-radius:999px;padding:1px 10px;font-size:13px;font-family:system-ui,sans-serif;margin:0 6px 6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
+.feature{border-top:3px solid var(--accent);padding-top:12px}
+details{border-top:1px solid var(--line);padding:12px 2px}
+summary{font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--muted);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-<p>🔖 SAVEFIX.APP</p>
+<header><nav>
+<a class="brand" href="#top">🔖 SaveFix</a>
+<a href="#app">App</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a>
+</nav></header>
+<main id="top">
+<div class="hero">
+<span class="stamp">Free · Private · No account</span>
 <h1>Save anything.<br>Find it fast.</h1>
-<p class="sub">Save links and notes, then search them instantly. Your data stays only in your browser — no account, no tracking.</p>
-
-<div class="row">
-<input id="title" placeholder="Title">
-<input id="url" placeholder="https:// link (optional)">
+<p>SaveFix is a private home for the links and notes you keep losing in tabs, chats and screenshots. Save it, tag it, and pull it back in seconds — your data never leaves your browser.</p>
 </div>
-<textarea id="note" placeholder="Note / description"></textarea>
-<input id="tags" placeholder="Tags, separated by commas (study, work, ai)">
-<button onclick="add()">Save item</button>
 
-<input id="q" placeholder="🔍 Search saved items..." oninput="render()">
+<section class="app" id="app" aria-label="SaveFix app">
 <div class="row">
-<button onclick="exp()">Export JSON</button>
-<button onclick="document.getElementById('file').click()">Import JSON</button>
+<input id="title" placeholder="Title" aria-label="Title">
+<input id="url" placeholder="https:// link (optional)" aria-label="Link">
+</div>
+<textarea id="note" placeholder="Note / description" aria-label="Note"></textarea>
+<input id="tags" placeholder="Tags, separated by commas (study, work, ai)" aria-label="Tags">
+<button id="saveBtn" onclick="add()">Save item</button>
+<button class="ghost" id="cancelEdit" onclick="cancelEdit()" hidden>Cancel edit</button>
+<input id="q" placeholder="🔍 Search saved items..." aria-label="Search saved items" oninput="render()">
+<div class="chips" id="chips"></div>
+<div class="row">
+<button class="ghost" onclick="exp()">Export JSON</button>
+<button class="ghost" onclick="document.getElementById('file').click()">Import JSON</button>
 </div>
 <input type="file" id="file" hidden accept=".json" onchange="imp(event)">
+<p class="stats" id="stats"></p>
 <div id="list"></div>
-
-<section class="card">
-<h2>🤖 SaveFix AI Assistant</h2>
-<p>Ask about your saved items, for example: show my study links</p>
-<input id="aiq" placeholder="Ask the assistant...">
-<button onclick="ai()">Ask</button>
-<p id="air"></p>
 </section>
 
-<footer>SaveFix · Open source · Built by Dhruv Raj, Gurugram, India · <a href="mailto:admin@savefix.app">admin@savefix.app</a></footer>
+<section id="features">
+<h2>Why SaveFix</h2>
+<div class="grid">
+<div class="feature"><h3>Private by design</h3><p class="muted">Everything is stored locally in your browser. No account, no server copy, no tracking — close the tab and your collection is still yours alone.</p></div>
+<div class="feature"><h3>Search in seconds</h3><p class="muted">Full-text search across titles, notes and tags, plus one-tap tag filters. The link you saved last month is one word away.</p></div>
+<div class="feature"><h3>Your data, portable</h3><p class="muted">Export your whole collection as JSON any time and import it on another device. No lock-in, ever.</p></div>
+<div class="feature"><h3>Pin what matters</h3><p class="muted">Pin study material, work references or anything you open daily so it stays at the top.</p></div>
+</div>
+</section>
+
+<section id="roadmap">
+<h2>Roadmap</h2>
+<p class="muted">SaveFix is actively developed. Next up:</p>
+<ul>
+<li><strong>AI summaries</strong> — one-line summaries and smart tags for saved links, powered by a large language model API.</li>
+<li><strong>Ask your collection</strong> — natural-language questions over everything you have saved.</li>
+<li><strong>Browser extension</strong> — save the current page in one click.</li>
+<li><strong>Optional sync</strong> — encrypted sync across devices for users who want it, keeping local-first as the default.</li>
+</ul>
+</section>
+
+<section id="about">
+<h2>About</h2>
+<p>SaveFix is built by <strong>Dhruv Raj</strong>, a student developer based in Gurugram, India. It started as a personal fix for a simple problem — useful links disappearing into chat history — and is growing into a small, honest productivity tool: free, private, and useful from the first save.</p>
+<p>Questions or feedback: <a href="mailto:admin@savefix.app">admin@savefix.app</a></p>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary>Is SaveFix really free?</summary><p>Yes. The core app is free, with no account and no ads.</p></details>
+<details><summary>Where is my data stored?</summary><p>In your browser's local storage on your own device. It is not sent to any server. Clearing your browser data will remove it, so export a JSON backup regularly.</p></details>
+<details><summary>Can I move my collection to another device?</summary><p>Yes — export JSON here, then import the file on the other device.</p></details>
+<details><summary>Who is SaveFix for?</summary><p>Students collecting study resources, developers saving references, and anyone whose important links live scattered across tabs and chats.</p></details>
+</section>
+
+<section id="privacy">
+<h2>Privacy</h2>
+<p>SaveFix does not collect, sell or share personal data. Items you save stay in your browser's local storage and are never transmitted to us. The site sets no tracking cookies. If optional sync or AI features launch, they will be opt-in and described here before they go live.</p>
+<h2 style="margin-top:28px">Terms</h2>
+<p>SaveFix is provided as-is, free of charge. You are responsible for backing up your collection using the export feature. Do not use SaveFix to store content you do not have the right to keep.</p>
+</section>
+
+<footer>SaveFix · Built by Dhruv Raj, Gurugram, India · <a href="mailto:admin@savefix.app">admin@savefix.app</a> · <a href="#privacy">Privacy</a></footer>
 </main>
 <script>
-let items=[];
-try{items=JSON.parse(localStorage.getItem('savefix')||'[]')}catch(e){items=[]}
 const $=id=>document.getElementById(id);
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function save(){localStorage.setItem('savefix',JSON.stringify(items))}
-function add(){
-  const t=$('title').value.trim();
-  if(!t){alert('Please enter a title');return}
-  items.unshift({t,u:$('url').value.trim(),n:$('note').value.trim(),tags:$('tags').value.split(',').map(s=>s.trim()).filter(Boolean),d:new Date().toISOString()});
-  save();
-  $('title').value=$('url').value=$('note').value=$('tags').value='';
-  render();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Only http/https/mailto links are ever rendered as clickable. Anything else
+// (javascript:, data:, vbscript:) is shown as plain text, so a crafted
+// import file cannot turn a saved item into a click-to-run script.
+function safeUrl(u){
+  u=String(u||'').trim(); if(!u) return '';
+  if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(u)) u='https://'+u; // bare domain
+  try{const p=new URL(u); return ['http:','https:','mailto:'].includes(p.protocol)?p.href:''}catch(e){return ''}
 }
-function del(i){items.splice(i,1);save();render()}
+// Coerce any stored/imported record into a known shape. Malformed records
+// are dropped instead of crashing render() and bricking the saved data.
+function cleanItem(x){
+  if(!x||typeof x!=='object') return null;
+  const t=String(x.t||'').trim(); if(!t) return null;
+  return {t:t.slice(0,300),u:String(x.u||'').trim().slice(0,2000),n:String(x.n||'').slice(0,5000),
+    tags:(Array.isArray(x.tags)?x.tags:String(x.tags||'').split(',')).map(v=>String(v).trim().slice(0,50)).filter(Boolean).slice(0,20),
+    d:typeof x.d==='string'?x.d:new Date().toISOString(),pin:!!x.pin};
+}
+const cleanAll=v=>Array.isArray(v)?v.map(cleanItem).filter(Boolean):[];
+let items=[];try{items=cleanAll(JSON.parse(localStorage.getItem('savefix')||'[]'))}catch(e){items=[]}
+let editIdx=-1,activeTag='';
+function save(){try{localStorage.setItem('savefix',JSON.stringify(items));return true}catch(e){alert('Browser storage is full, so this change could not be saved. Export a JSON backup, then delete some items.');return false}}
+function add(){
+  const t=$('title').value.trim();if(!t){alert('Please enter a title');return}
+  const rec=cleanItem({t,u:$('url').value,n:$('note').value,tags:$('tags').value.split(','),d:editIdx>=0?items[editIdx].d:new Date().toISOString(),pin:editIdx>=0?items[editIdx].pin:false});
+  if(editIdx>=0){items[editIdx]=rec;cancelEdit()}else items.unshift(rec);
+  if(save())clearForm();render();
+}
+function clearForm(){$('title').value=$('url').value=$('note').value=$('tags').value=''}
+function edit(i){const x=items[i];if(!x)return;editIdx=i;$('title').value=x.t;$('url').value=x.u||'';$('note').value=x.n||'';$('tags').value=(x.tags||[]).join(', ');$('saveBtn').textContent='Save changes';$('cancelEdit').hidden=false;$('title').focus()}
+function cancelEdit(){editIdx=-1;$('saveBtn').textContent='Save item';$('cancelEdit').hidden=true;clearForm()}
+function del(i){if(confirm('Delete this item?')){items.splice(i,1);save();render()}}
+function pin(i){items[i].pin=!items[i].pin;save();render()}
+function setTag(t){activeTag=activeTag===t?'':t;render()}
 function render(){
   const s=$('q').value.toLowerCase();
-  const shown=items.map((x,i)=>({x,i})).filter(({x})=>(x.t+' '+x.n+' '+(x.tags||[]).join(' ')).toLowerCase().includes(s));
-  $('list').innerHTML=shown.map(({x,i})=>`<div class="card"><h3>${esc(x.t)}</h3>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u)}</a>`:''}<p>${esc(x.n)}</p>${(x.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<p><button class="del" onclick="del(${i})">Delete</button></p></div>`).join('')||'<p class="empty">Nothing saved yet. Add your first link or note above.</p>';
+  const allTags=[...new Set(items.flatMap(x=>x.tags||[]))];
+  // Tag names go in data attributes, never inside inline JS strings.
+  $('chips').innerHTML=allTags.map((t,i)=>`<button class="chip ${t===activeTag?'on':''}" data-tag="${i}">${esc(t)}</button>`).join('');
+  $('chips').querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>setTag(allTags[+b.dataset.tag]));
+  const shown=items.map((x,i)=>({x,i}))
+    .filter(({x})=>(!activeTag||(x.tags||[]).includes(activeTag))&&(x.t+' '+x.n+' '+(x.tags||[]).join(' ')).toLowerCase().includes(s))
+    .sort((a,b)=>(b.x.pin?1:0)-(a.x.pin?1:0));
+  $('stats').textContent=items.length?`${items.length} item${items.length>1?'s':''} saved · stored only in this browser`:'';
+  $('list').innerHTML=shown.map(({x,i})=>{const u=safeUrl(x.u);return `<div class="item"><h3>${x.pin?'📌 ':''}${esc(x.t)}</h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x.u)}</a>`:(x.u?`<p class="muted">${esc(x.u)}</p>`:'')}<p>${esc(x.n)}</p>${(x.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<div><button class="ghost small" data-act="pin" data-i="${i}">${x.pin?'Unpin':'Pin'}</button> <button class="ghost small" data-act="edit" data-i="${i}">Edit</button> <button class="danger" data-act="del" data-i="${i}">Delete</button></div></div>`}).join('')||'<p class="muted">Nothing saved yet. Add your first link or note above.</p>';
+  $('list').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>({pin,edit,del}[b.dataset.act])(+b.dataset.i));
 }
-function exp(){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));
-  a.download='savefix-export.json';a.click();
-}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.download='savefix-export.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function imp(e){
-  const f=e.target.files[0];if(!f)return;
-  f.text().then(t=>{try{items=JSON.parse(t);save();render()}catch(err){alert('That file could not be imported. Please choose a valid SaveFix JSON export.')}});
-}
-function ai(){
-  const s=$('aiq').value.toLowerCase().trim();
-  if(!s){$('air').textContent='Type a word to search your saved items.';return}
-  const words=s.split(/\s+/).filter(w=>w.length>2);
-  const m=items.filter(x=>words.some(w=>(x.t+' '+x.n+' '+(x.tags||[]).join(' ')).toLowerCase().includes(w)));
-  $('air').textContent=m.length?m.map(x=>x.t+(x.u?' — '+x.u:'')).join('\n'):'Nothing found. Try another word, or save an item first.';
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  f.text().then(t=>{
+    let v;try{v=JSON.parse(t)}catch(err){alert('That file could not be imported. Please choose a valid SaveFix JSON export.');return}
+    if(!Array.isArray(v)){alert('That file could not be imported. Please choose a valid SaveFix JSON export.');return}
+    const cleaned=cleanAll(v);
+    if(items.length&&!confirm(`Import ${cleaned.length} item(s)? This replaces your current ${items.length} saved item(s). Export a backup first if you are unsure.`))return;
+    items=cleaned;activeTag='';editIdx=-1;save();render();
+    alert(`Imported ${cleaned.length} item(s).`);
+  });
 }
 render();
 </script>
