@@ -1,204 +1,369 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SaveFix — Save anything. Find it fast.</title>
-<meta name="description" content="SaveFix is a free, private, browser-based tool to save links and notes, tag them, search instantly, and export your data. No account, no tracking.">
-<link rel="canonical" href="https://savefix.app/">
-<meta property="og:title" content="SaveFix — Save anything. Find it fast.">
-<meta property="og:description" content="A private home for your links and notes. No account, no tracking, your data stays in your browser.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaveFix — Your second brain for links & notes</title>
+<meta name="description" content="SaveFix is a private, AI-ready home for everything you save. Links, notes and ideas — tagged, searchable in a blink, and stored only in your browser. No account. No tracking.">
+<meta property="og:title" content="SaveFix — Your second brain for links & notes">
+<meta property="og:description" content="Save anything. Find it in a blink. Private by design, AI-ready by roadmap.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://savefix.app/">
-<meta name="theme-color" content="#14213d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%96%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"SaveFix","url":"https://savefix.app/","applicationCategory":"ProductivityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Dhruv Raj","address":{"@type":"PostalAddress","addressLocality":"Gurugram","addressCountry":"IN"}}}
-</script>
+<meta property="og:url" content="https://savefix.app">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236d28d9'/><path d='M30 22h40v56l-20-14-20 14z' fill='white'/></svg>">
 <style>
-:root{--ink:#14213d;--paper:#f7f5ef;--card:#fffdf7;--line:#d8d2c4;--accent:#e8a020;--accent2:#1d6f5c;--muted:#5b6472;--danger:#b3261e}
-*{box-sizing:border-box}
+:root{--bg:#070510;--bg2:#0d0a1f;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);--text:#f4f2ff;--muted:#a7a3c7;--violet:#8b5cf6;--violet2:#6d28d9;--cyan:#22d3ee;--pink:#f472b6;--gold:#fbbf24;--radius:20px;--shadow:0 24px 60px rgba(0,0,0,.5)}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.6}
-a{color:var(--accent2)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-header{position:sticky;top:0;background:rgba(247,245,239,.95);border-bottom:1px solid var(--line);z-index:5}
-nav{max-width:1060px;margin:auto;padding:14px 20px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:15px}
-nav .brand{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
-nav a{color:var(--ink);text-decoration:none}
-nav a:hover{text-decoration:underline}
-main{max-width:1060px;margin:auto;padding:0 20px 60px}
-.hero{padding:56px 0 8px}
-.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:0 0 16px;font-weight:700}
-.hero p{font-size:20px;color:var(--muted);max-width:640px;margin:0}
-.stamp{display:inline-block;border:2px solid var(--accent2);color:var(--accent2);border-radius:6px;padding:2px 10px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;transform:rotate(-2deg);margin-bottom:18px}
-section{padding:36px 0 4px}
-h2{font-size:30px;margin:0 0 10px}
-h3{margin:0 0 6px}
-.muted{color:var(--muted)}
-.app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:28px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
-input,textarea,button{font:inherit;font-family:system-ui,sans-serif;font-size:16px}
-input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin:5px 0}
-textarea{min-height:76px;resize:vertical}
-button{padding:12px 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer;margin:5px 0}
-button:hover{filter:brightness(1.25)}
-button.ghost{background:transparent;color:var(--ink)}
-button.danger{background:transparent;color:var(--danger);border-color:var(--danger);padding:6px 12px}
-button.small{padding:6px 12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:640px){.row{grid-template-columns:1fr}}
-.stats{font-family:system-ui,sans-serif;color:var(--muted);font-size:14px;margin:10px 0 0}
-.chips{margin:8px 0}
-.chip{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 12px;margin:0 6px 6px 0;font-family:system-ui,sans-serif;font-size:13px;cursor:pointer;color:var(--ink)}
-.chip.on{background:var(--accent);border-color:var(--accent);font-weight:700}
-.item{border-top:1px solid var(--line);padding:16px 2px}
-.item a{word-break:break-all}
-.tag{display:inline-block;background:#efe9da;border-radius:999px;padding:1px 10px;font-size:13px;font-family:system-ui,sans-serif;margin:0 6px 6px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:16px}
-.feature{border-top:3px solid var(--accent);padding-top:12px}
-details{border-top:1px solid var(--line);padding:12px 2px}
-summary{font-weight:700;cursor:pointer}
-footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--muted);font-size:15px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--violet);color:#fff}
+.aurora{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(800px 480px at 90% 0%,rgba(34,211,238,.18),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(244,114,182,.14),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
+.stars{position:fixed;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 68% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 84% 38%,#fff,transparent),radial-gradient(1px 1px at 34% 64%,#fff,transparent),radial-gradient(1px 1px at 52% 84%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 78%,#fff,transparent),radial-gradient(1px 1px at 92% 72%,#fff,transparent),radial-gradient(1px 1px at 44% 30%,#fff,transparent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,5,16,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--text);text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--violet),var(--violet2));display:grid;place-items:center;box-shadow:0 8px 22px rgba(109,40,217,.55)}
+.logo-mark svg{width:18px;height:18px;fill:#fff}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:999px;transition:transform .15s,box-shadow .2s;text-decoration:none;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;box-shadow:0 10px 28px rgba(109,40,217,.5)}
+.btn-primary:hover{box-shadow:0 14px 36px rgba(109,40,217,.7);transform:translateY(-1px)}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--card2)}
+@media(max-width:760px){.nav-links a:not(.btn){display:none}}
+.hero{text-align:center;padding:88px 0 30px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:.85rem;color:var(--muted);font-weight:600}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:900;margin:26px 0 18px}
+h1 .grad{background:linear-gradient(92deg,var(--violet),var(--cyan) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.13rem}
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.stats{display:flex;gap:14px;justify-content:center;margin-top:44px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 26px;min-width:130px}
+.stat b{font-size:1.5rem;display:block;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.app{margin:56px 0 20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.app-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.app-head h2{font-size:1.35rem;letter-spacing:-.02em}
+.app-head .hint{color:var(--muted);font-size:.88rem}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.8rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}.app{padding:20px}}
+.field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+input,textarea{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--text);font-size:1rem;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.22)}
+input::placeholder,textarea::placeholder{color:#6f6b94}
+textarea{resize:vertical;min-height:52px}
+.form-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.toolbar{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.toolbar .search{flex:1;min-width:220px;position:relative}
+.toolbar .search input{padding-left:44px}
+.toolbar .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
+.tagcloud{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 15px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit}
+.chip:hover{color:#fff;border-color:var(--violet)}
+.chip.on{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform .18s,border-color .18s,background .18s;animation:rise .35s ease both}
+.item:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.5);background:var(--card2)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.item h3{font-size:1.05rem;letter-spacing:-.01em;margin-bottom:6px;word-break:break-word}
+.item h3 a{color:var(--text);text-decoration:none}
+.item h3 a:hover{color:var(--cyan)}
+.item .host{color:var(--cyan);font-size:.82rem;font-weight:600}
+.item p{color:var(--muted);font-size:.93rem;margin-top:6px;word-break:break-word;white-space:pre-wrap}
+.item .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.tag{font-size:.76rem;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(139,92,246,.16);color:#c4b5fd}
+.item .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.item .date{color:#6f6b94;font-size:.8rem}
+.item .acts{display:flex;gap:6px}
+.icon-btn{background:none;border:1px solid transparent;color:var(--muted);cursor:pointer;padding:6px 10px;border-radius:9px;font-size:.82rem;font-weight:600;transition:all .15s;font-family:inherit}
+.icon-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.icon-btn.pin-on{color:var(--gold)}
+.empty{text-align:center;padding:56px 20px;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--radius);margin-top:22px}
+.empty .big{font-size:2.6rem;display:block;margin-bottom:10px}
+section{padding:84px 0 10px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.sec-head .kicker{color:var(--cyan);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.14em}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:-.03em;margin:12px 0;line-height:1.12}
+.sec-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.45)}
+.card .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:17px}
+.card h3{font-size:1.12rem;margin-bottom:8px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:.95rem}
+.ico.v{background:rgba(139,92,246,.18)}.ico.c{background:rgba(34,211,238,.14)}.ico.p{background:rgba(244,114,182,.14)}.ico.g{background:rgba(251,191,36,.14)}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step .num{font-size:.8rem;font-weight:800;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+.step h3{margin:10px 0 8px;font-size:1.1rem}
+.step p{color:var(--muted);font-size:.94rem}
+.step .pill{display:inline-block;margin-top:15px;font-size:.76rem;font-weight:800;padding:4px 12px;border-radius:999px}
+.pill.live{background:rgba(52,211,153,.15);color:#34d399}
+.pill.next{background:rgba(251,191,36,.15);color:var(--gold)}
+.pill.soon{background:rgba(139,92,246,.18);color:#c4b5fd}
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px 24px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--violet);font-size:1.25rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:11px;font-size:.95rem}
+.cta{margin:90px 0 30px;text-align:center;background:linear-gradient(135deg,rgba(109,40,217,.4),rgba(34,211,238,.16));border:1px solid rgba(139,92,246,.4);border-radius:30px;padding:64px 30px}
+.cta h2{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.03em;margin-bottom:14px}
+.cta p{color:#d6d2f5;max-width:520px;margin:0 auto 30px}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:38px 0 46px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:var(--muted);text-decoration:none;margin-left:20px}
+footer a:hover{color:#fff}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:#171233;border:1px solid rgba(139,92,246,.5);color:#fff;padding:13px 24px;border-radius:999px;font-weight:600;font-size:.93rem;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:100}
+.toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<header><nav>
-<a class="brand" href="#top">🔖 SaveFix</a>
-<a href="#app">App</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a>
-</nav></header>
-<main id="top">
-<div class="hero">
-<span class="stamp">Free · Private · No account</span>
-<h1>Save anything.<br>Find it fast.</h1>
-<p>SaveFix is a private home for the links and notes you keep losing in tabs, chats and screenshots. Save it, tag it, and pull it back in seconds — your data never leaves your browser.</p>
-</div>
+<div class="aurora"></div><div class="stars"></div>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 100 100"><path d="M30 14h40v72l-20-15-20 15z"/></svg></span>SaveFix</a>
+  <div class="nav-links">
+    <a href="#app">App</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="#app" style="padding:10px 20px">Start saving</a>
+  </div>
+</div></nav>
 
-<section class="app" id="app" aria-label="SaveFix app">
-<div class="row">
-<input id="title" placeholder="Title" aria-label="Title">
-<input id="url" placeholder="https:// link (optional)" aria-label="Link">
-</div>
-<textarea id="note" placeholder="Note / description" aria-label="Note"></textarea>
-<input id="tags" placeholder="Tags, separated by commas (study, work, ai)" aria-label="Tags">
-<button id="saveBtn" onclick="add()">Save item</button>
-<button class="ghost" id="cancelEdit" onclick="cancelEdit()" hidden>Cancel edit</button>
-<input id="q" placeholder="🔍 Search saved items..." aria-label="Search saved items" oninput="render()">
-<div class="chips" id="chips"></div>
-<div class="row">
-<button class="ghost" onclick="exp()">Export JSON</button>
-<button class="ghost" onclick="document.getElementById('file').click()">Import JSON</button>
-</div>
-<input type="file" id="file" hidden accept=".json" onchange="imp(event)">
-<p class="stats" id="stats"></p>
-<div id="list"></div>
-</section>
+<header class="hero wrap">
+  <span class="badge"><span class="dot"></span> Free · Private · No account, ever</span>
+  <h1>Your second brain<br>for <span class="grad">links &amp; notes</span></h1>
+  <p>You save a hundred things a week — articles, videos, ideas — and find none of them later. SaveFix gives everything you save one beautiful home, searchable in a blink, stored only in your browser.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#app">Save your first item ↓</a>
+    <button class="btn btn-ghost" id="demoBtn">✨ Try with demo data</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="statItems">0</b><span>Items saved</span></div>
+    <div class="stat"><b id="statTags">0</b><span>Tags</span></div>
+    <div class="stat"><b>100%</b><span>Private</span></div>
+    <div class="stat"><b>0</b><span>Accounts needed</span></div>
+  </div>
+</header>
 
-<section id="features">
-<h2>Why SaveFix</h2>
-<div class="grid">
-<div class="feature"><h3>Private by design</h3><p class="muted">Everything is stored locally in your browser. No account, no server copy, no tracking — close the tab and your collection is still yours alone.</p></div>
-<div class="feature"><h3>Search in seconds</h3><p class="muted">Full-text search across titles, notes and tags, plus one-tap tag filters. The link you saved last month is one word away.</p></div>
-<div class="feature"><h3>Your data, portable</h3><p class="muted">Export your whole collection as JSON any time and import it on another device. No lock-in, ever.</p></div>
-<div class="feature"><h3>Pin what matters</h3><p class="muted">Pin study material, work references or anything you open daily so it stays at the top.</p></div>
-</div>
-</section>
+<main class="wrap">
+  <div class="app" id="app">
+    <div class="app-head">
+      <h2 id="formTitle">Save something</h2>
+      <span class="hint">Press <kbd>/</kbd> to search · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save</span>
+    </div>
+    <form id="saveForm">
+      <div class="form-grid">
+        <div class="field"><label for="fTitle">Title</label>
+          <input id="fTitle" placeholder="e.g. Best React tutorial" autocomplete="off" required></div>
+        <div class="field"><label for="fLink">Link (optional)</label>
+          <input id="fLink" placeholder="https://…" autocomplete="off" inputmode="url"></div>
+        <div class="field"><label for="fNote">Note</label>
+          <textarea id="fNote" placeholder="Why did you save this? Future-you will thank you."></textarea></div>
+        <div class="field"><label for="fTags">Tags</label>
+          <input id="fTags" placeholder="study, work, ai" autocomplete="off"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" id="saveBtn">Save item</button>
+        <button class="btn btn-ghost" type="button" id="cancelEdit" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" placeholder="Search saved items…" autocomplete="off">
+      </div>
+      <button class="btn btn-ghost" id="exportBtn">Export JSON</button>
+      <button class="btn btn-ghost" id="importBtn">Import JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="tagcloud" id="tagcloud"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <span class="big">🔖</span>
+      <b>Nothing here yet.</b><br>Save your first link or note above — it takes five seconds.
+    </div>
+  </div>
 
-<section id="roadmap">
-<h2>Roadmap</h2>
-<p class="muted">SaveFix is actively developed. Next up:</p>
-<ul>
-<li><strong>AI summaries</strong> — one-line summaries and smart tags for saved links, powered by a large language model API.</li>
-<li><strong>Ask your collection</strong> — natural-language questions over everything you have saved.</li>
-<li><strong>Browser extension</strong> — save the current page in one click.</li>
-<li><strong>Optional sync</strong> — encrypted sync across devices for users who want it, keeping local-first as the default.</li>
-</ul>
-</section>
+  <section id="features">
+    <div class="sec-head">
+      <span class="kicker">Why SaveFix</span>
+      <h2>Private by design.<br>Fast by default.</h2>
+      <p>No servers holding your data hostage. No account walls. No ads, no tracking — just your collection, exactly where you left it.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ico v">🔒</div><h3>Private by design</h3>
+        <p>Everything lives in your browser's local storage. There is no account, no server copy, and no tracking — we couldn't read your collection even if we wanted to.</p></div>
+      <div class="card"><div class="ico c">⚡</div><h3>Search in a blink</h3>
+        <p>Full-text search across titles, notes and tags, with one-tap tag filters. The thing you saved three months ago is one keystroke away.</p></div>
+      <div class="card"><div class="ico p">📌</div><h3>Pin what matters</h3>
+        <p>Pin your most important saves to the top, edit them anytime, and keep your collection tidy without folders or fuss.</p></div>
+      <div class="card"><div class="ico g">🧳</div><h3>Your data, portable</h3>
+        <p>Export your whole collection as JSON and import it anywhere. Your data is yours — leaving is always one click away, which is exactly why you'll stay.</p></div>
+    </div>
+  </section>
 
-<section id="about">
-<h2>About</h2>
-<p>SaveFix is built by <strong>Dhruv Raj</strong>, a student developer based in Gurugram, India. It started as a personal fix for a simple problem — useful links disappearing into chat history — and is growing into a small, honest productivity tool: free, private, and useful from the first save.</p>
-<p>Questions or feedback: <a href="mailto:admin@savefix.app">admin@savefix.app</a></p>
-</section>
+  <section id="roadmap">
+    <div class="sec-head">
+      <span class="kicker">Roadmap</span>
+      <h2>From saver to<br>second brain</h2>
+      <p>SaveFix is growing into an AI-powered knowledge companion — while keeping the local-first privacy promise at its core.</p>
+    </div>
+    <div class="road">
+      <div class="step"><span class="num">Phase 01</span><h3>Private saver</h3>
+        <p>Links &amp; notes with tags, instant search, pinning, and full JSON portability. Works offline after first load.</p>
+        <span class="pill live">● Live now</span></div>
+      <div class="step"><span class="num">Phase 02</span><h3>AI summaries &amp; smart tags</h3>
+        <p>Every saved link gets an instant AI summary and auto-suggested tags, powered by large language models — opt-in, never silent.</p>
+        <span class="pill next">In development</span></div>
+      <div class="step"><span class="num">Phase 03</span><h3>Ask your collection</h3>
+        <p>"What did I save about pricing last month?" — natural-language search across everything you've ever saved.</p>
+        <span class="pill soon">Coming soon</span></div>
+      <div class="step"><span class="num">Phase 04</span><h3>Extension &amp; encrypted sync</h3>
+        <p>One-click saving from any page, plus optional end-to-end encrypted sync across devices. Local-first, always.</p>
+        <span class="pill soon">Coming soon</span></div>
+    </div>
+  </section>
 
-<section id="faq">
-<h2>FAQ</h2>
-<details><summary>Is SaveFix really free?</summary><p>Yes. The core app is free, with no account and no ads.</p></details>
-<details><summary>Where is my data stored?</summary><p>In your browser's local storage on your own device. It is not sent to any server. Clearing your browser data will remove it, so export a JSON backup regularly.</p></details>
-<details><summary>Can I move my collection to another device?</summary><p>Yes — export JSON here, then import the file on the other device.</p></details>
-<details><summary>Who is SaveFix for?</summary><p>Students collecting study resources, developers saving references, and anyone whose important links live scattered across tabs and chats.</p></details>
-</section>
+  <section id="faq">
+    <div class="sec-head">
+      <span class="kicker">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is SaveFix really free?</summary>
+        <p>Yes. The core saver is free forever, with no account and no limits. Future AI features may offer an optional paid tier — your existing collection stays yours either way.</p></details>
+      <details><summary>Where is my data stored?</summary>
+        <p>Only in your browser, using local storage. Nothing is uploaded to a server. That also means clearing your browser data clears your collection — use Export JSON to keep a backup.</p></details>
+      <details><summary>Does it work offline?</summary>
+        <p>Yes. After the first load, saving, searching and editing all work without a connection.</p></details>
+      <details><summary>Who is building SaveFix?</summary>
+        <p>SaveFix is built by Dhruv Raj, a student developer in Gurugram, India — one product, built in public, with a simple promise: your saves belong to you.</p></details>
+    </div>
+  </section>
 
-<section id="privacy">
-<h2>Privacy</h2>
-<p>SaveFix does not collect, sell or share personal data. Items you save stay in your browser's local storage and are never transmitted to us. The site sets no tracking cookies. If optional sync or AI features launch, they will be opt-in and described here before they go live.</p>
-<h2 style="margin-top:28px">Terms</h2>
-<p>SaveFix is provided as-is, free of charge. You are responsible for backing up your collection using the export feature. Do not use SaveFix to store content you do not have the right to keep.</p>
-</section>
-
-<footer>SaveFix · Built by Dhruv Raj, Gurugram, India · <a href="mailto:admin@savefix.app">admin@savefix.app</a> · <a href="#privacy">Privacy</a></footer>
+  <div class="cta">
+    <h2>Stop losing what you save.</h2>
+    <p>Your next great idea is probably already in your bookmarks somewhere. Give it a home you'll actually find again.</p>
+    <a class="btn" href="#app" style="background:#fff;color:#4c1d95">Start saving — it's free</a>
+  </div>
 </main>
+
+<footer><div class="wrap foot">
+  <span>© 2026 SaveFix · Built by Dhruv Raj, Gurugram, India</span>
+  <span><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="mailto:admin@savefix.app">Contact</a></span>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
 <script>
+"use strict";
+const KEY="savefix_items_v2";
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Only http/https/mailto links are ever rendered as clickable. Anything else
-// (javascript:, data:, vbscript:) is shown as plain text, so a crafted
-// import file cannot turn a saved item into a click-to-run script.
-function safeUrl(u){
-  u=String(u||'').trim(); if(!u) return '';
-  if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(u)) u='https://'+u; // bare domain
-  try{const p=new URL(u); return ['http:','https:','mailto:'].includes(p.protocol)?p.href:''}catch(e){return ''}
-}
-// Coerce any stored/imported record into a known shape. Malformed records
-// are dropped instead of crashing render() and bricking the saved data.
-function cleanItem(x){
-  if(!x||typeof x!=='object') return null;
-  const t=String(x.t||'').trim(); if(!t) return null;
-  return {t:t.slice(0,300),u:String(x.u||'').trim().slice(0,2000),n:String(x.n||'').slice(0,5000),
-    tags:(Array.isArray(x.tags)?x.tags:String(x.tags||'').split(',')).map(v=>String(v).trim().slice(0,50)).filter(Boolean).slice(0,20),
-    d:typeof x.d==='string'?x.d:new Date().toISOString(),pin:!!x.pin};
-}
-const cleanAll=v=>Array.isArray(v)?v.map(cleanItem).filter(Boolean):[];
-let items=[];try{items=cleanAll(JSON.parse(localStorage.getItem('savefix')||'[]'))}catch(e){items=[]}
-let editIdx=-1,activeTag='';
-function save(){try{localStorage.setItem('savefix',JSON.stringify(items));return true}catch(e){alert('Browser storage is full, so this change could not be saved. Export a JSON backup, then delete some items.');return false}}
-function add(){
-  const t=$('title').value.trim();if(!t){alert('Please enter a title');return}
-  const rec=cleanItem({t,u:$('url').value,n:$('note').value,tags:$('tags').value.split(','),d:editIdx>=0?items[editIdx].d:new Date().toISOString(),pin:editIdx>=0?items[editIdx].pin:false});
-  if(editIdx>=0){items[editIdx]=rec;cancelEdit()}else items.unshift(rec);
-  if(save())clearForm();render();
-}
-function clearForm(){$('title').value=$('url').value=$('note').value=$('tags').value=''}
-function edit(i){const x=items[i];if(!x)return;editIdx=i;$('title').value=x.t;$('url').value=x.u||'';$('note').value=x.n||'';$('tags').value=(x.tags||[]).join(', ');$('saveBtn').textContent='Save changes';$('cancelEdit').hidden=false;$('title').focus()}
-function cancelEdit(){editIdx=-1;$('saveBtn').textContent='Save item';$('cancelEdit').hidden=true;clearForm()}
-function del(i){if(confirm('Delete this item?')){items.splice(i,1);save();render()}}
-function pin(i){items[i].pin=!items[i].pin;save();render()}
-function setTag(t){activeTag=activeTag===t?'':t;render()}
+let items=load(),editingId=null,activeTag=null;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[];}catch(e){return[];}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(items));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(u){if(!u)return"";try{const x=new URL(u);return(x.protocol==="http:"||x.protocol==="https:")?x.href:"";}catch(e){return"";}}
+function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return"";}}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400);}
+function parseTags(s){return[...new Set(String(s).split(",").map(x=>x.trim().toLowerCase()).filter(Boolean))].slice(0,8);}
 function render(){
-  const s=$('q').value.toLowerCase();
-  const allTags=[...new Set(items.flatMap(x=>x.tags||[]))];
-  // Tag names go in data attributes, never inside inline JS strings.
-  $('chips').innerHTML=allTags.map((t,i)=>`<button class="chip ${t===activeTag?'on':''}" data-tag="${i}">${esc(t)}</button>`).join('');
-  $('chips').querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>setTag(allTags[+b.dataset.tag]));
-  const shown=items.map((x,i)=>({x,i}))
-    .filter(({x})=>(!activeTag||(x.tags||[]).includes(activeTag))&&(x.t+' '+x.n+' '+(x.tags||[]).join(' ')).toLowerCase().includes(s))
-    .sort((a,b)=>(b.x.pin?1:0)-(a.x.pin?1:0));
-  $('stats').textContent=items.length?`${items.length} item${items.length>1?'s':''} saved · stored only in this browser`:'';
-  $('list').innerHTML=shown.map(({x,i})=>{const u=safeUrl(x.u);return `<div class="item"><h3>${x.pin?'📌 ':''}${esc(x.t)}</h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x.u)}</a>`:(x.u?`<p class="muted">${esc(x.u)}</p>`:'')}<p>${esc(x.n)}</p>${(x.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<div><button class="ghost small" data-act="pin" data-i="${i}">${x.pin?'Unpin':'Pin'}</button> <button class="ghost small" data-act="edit" data-i="${i}">Edit</button> <button class="danger" data-act="del" data-i="${i}">Delete</button></div></div>`}).join('')||'<p class="muted">Nothing saved yet. Add your first link or note above.</p>';
-  $('list').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>({pin,edit,del}[b.dataset.act])(+b.dataset.i));
+  const q=$("search").value.trim().toLowerCase();
+  const allTags=[...new Set(items.flatMap(i=>i.tags))].sort();
+  $("statItems").textContent=items.length;
+  $("statTags").textContent=allTags.length;
+  $("tagcloud").innerHTML=allTags.map(t=>`<button class="chip ${t===activeTag?"on":""}" data-tag="${esc(t)}">#${esc(t)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{activeTag=activeTag===c.dataset.tag?null:c.dataset.tag;render();});
+  const shown=items.filter(i=>!activeTag||i.tags.includes(activeTag))
+    .filter(i=>!q||(i.title+" "+i.note+" "+i.tags.join(" ")).toLowerCase().includes(q))
+    .sort((a,b)=>(b.pin-a.pin)||(b.ts-a.ts));
+  $("empty").style.display=shown.length?"none":"block";
+  $("grid").innerHTML=shown.map(i=>{
+    const url=safeUrl(i.link);
+    const title=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>`:esc(i.title);
+    return `<article class="item"><h3>${i.pin?"📌 ":""}${title}</h3>
+      ${url?`<div class="host">${esc(hostOf(url))}</div>`:""}
+      ${i.note?`<p>${esc(i.note)}</p>`:""}
+      ${i.tags.length?`<div class="tags">${i.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>`:""}
+      <div class="meta"><span class="date">${new Date(i.ts).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>
+      <span class="acts">
+        <button class="icon-btn ${i.pin?"pin-on":""}" data-act="pin" data-id="${i.id}">${i.pin?"Pinned":"Pin"}</button>
+        <button class="icon-btn" data-act="edit" data-id="${i.id}">Edit</button>
+        <button class="icon-btn" data-act="del" data-id="${i.id}">Delete</button>
+      </span></div></article>`;
+  }).join("");
+  document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,b.dataset.id));
 }
-function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.download='savefix-export.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function imp(e){
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  f.text().then(t=>{
-    let v;try{v=JSON.parse(t)}catch(err){alert('That file could not be imported. Please choose a valid SaveFix JSON export.');return}
-    if(!Array.isArray(v)){alert('That file could not be imported. Please choose a valid SaveFix JSON export.');return}
-    const cleaned=cleanAll(v);
-    if(items.length&&!confirm(`Import ${cleaned.length} item(s)? This replaces your current ${items.length} saved item(s). Export a backup first if you are unsure.`))return;
-    items=cleaned;activeTag='';editIdx=-1;save();render();
-    alert(`Imported ${cleaned.length} item(s).`);
-  });
+function act(kind,id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  if(kind==="pin"){it.pin=!it.pin;persist();render();}
+  if(kind==="del"){items=items.filter(i=>i.id!==id);persist();render();toast("Deleted");}
+  if(kind==="edit"){
+    editingId=id;
+    $("fTitle").value=it.title;$("fLink").value=it.link;$("fNote").value=it.note;$("fTags").value=it.tags.join(", ");
+    $("formTitle").textContent="Edit item";$("saveBtn").textContent="Save changes";$("cancelEdit").hidden=false;
+    $("app").scrollIntoView({behavior:"smooth"});$("fTitle").focus();
+  }
 }
+function resetForm(){editingId=null;$("saveForm").reset();$("formTitle").textContent="Save something";$("saveBtn").textContent="Save item";$("cancelEdit").hidden=true;}
+$("cancelEdit").onclick=resetForm;
+$("saveForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const title=$("fTitle").value.trim();if(!title)return;
+  const linkRaw=$("fLink").value.trim();
+  const link=linkRaw?safeUrl(/^https?:\/\//i.test(linkRaw)?linkRaw:"https://"+linkRaw):"";
+  if(linkRaw&&!link){toast("That link doesn't look valid");return;}
+  const data={title,link,note:$("fNote").value.trim(),tags:parseTags($("fTags").value)};
+  if(editingId){Object.assign(items.find(i=>i.id===editingId),data);toast("Updated ✓");}
+  else{items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ts:Date.now(),pin:false,...data});toast("Saved ✓");}
+  persist();resetForm();render();
+});
+$("search").addEventListener("input",render);
+document.addEventListener("keydown",e=>{
+  const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.key==="/"&&!typing){e.preventDefault();$("search").focus();}
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("saveForm").requestSubmit();
+});
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="savefix-export.json";a.click();
+  URL.revokeObjectURL(a.href);toast("Exported ✓");
+};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(txt=>{
+    let data;try{data=JSON.parse(txt);}catch(err){toast("Invalid file");return;}
+    if(!Array.isArray(data)){toast("Invalid file");return;}
+    const clean=data.filter(x=>x&&typeof x.title==="string").map(x=>({
+      id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+      title:x.title.slice(0,300),link:safeUrl(x.link),note:String(x.note||"").slice(0,2000),
+      tags:Array.isArray(x.tags)?parseTags(x.tags.join(",")):[],pin:!!x.pin,ts:Number(x.ts)||Date.now()
+    }));
+    if(!clean.length){toast("Nothing to import");return;}
+    if(items.length&&!confirm(`Replace your ${items.length} saved items with ${clean.length} imported items?`))return;
+    items=clean;persist();render();toast(`Imported ${clean.length} items ✓`);
+  }).catch(()=>toast("Could not read file"));
+  e.target.value="";
+});
+$("demoBtn").onclick=()=>{
+  const now=Date.now();
+  const demo=[
+    {title:"How AI summaries will change bookmarking",link:"https://savefix.app",note:"Phase 2 of our roadmap — every save gets an instant summary.",tags:["ai","product"],pin:true,ts:now-86400000},
+    {title:"AWS Activate for startups",link:"https://aws.amazon.com/startups",note:"Credits and resources for early-stage builders.",tags:["startup","aws"],pin:false,ts:now-172800000},
+    {title:"Design inspiration board",link:"",note:"Dark glassmorphism, aurora gradients, generous spacing.",tags:["design"],pin:false,ts:now-259200000},
+    {title:"Reading list: second-brain systems",link:"",note:"PARA method, Zettelkasten, and why search beats folders.",tags:["study","productivity"],pin:false,ts:now-345600000}
+  ].map((d,i)=>({id:"demo"+i+now.toString(36),...d}));
+  items=[...demo,...items];persist();render();
+  $("app").scrollIntoView({behavior:"smooth"});toast("Demo data added ✨");
+};
 render();
 </script>
 </body>
